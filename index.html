@@ -415,6 +415,8 @@ details a{color:var(--green);text-decoration:underline}
 @media(max-width:1000px){.cmajs{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.cmajs{grid-template-columns:1fr;gap:10px}.cmaj{padding:14px}.cm-b b{font-size:16px}.cm-go{display:none}.cmaj:hover .cm-b b{padding:0}}
 .reduced .cmaj{animation:none}
+#majorsGrid>.card.pop{animation:cmIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.reduced #majorsGrid>.card.pop{animation:none}
 
 .majchips a{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 18px;font-weight:500;transition:.25s;cursor:pointer}
 .majchips a:hover{border-color:var(--head);background:var(--navy);color:#fff;transform:translateY(-2px)}
@@ -948,7 +950,7 @@ function renderPersona(){
   const p=PERSONAS[pi];
   $('#pPanel').innerHTML=`<div><div class="qmark">“</div><p class="quote">${p[2]}</p><a class="btn btn-navy" style="margin-top:28px" data-wa="السلام عليكم، ${p[5]}" href="#">${I('i-wa','style="fill:currentColor;stroke:none"')}كلّمنا عن حالتك</a></div>
    <div class="p-answer"><h4>وش نسوي لك</h4><p>${p[3]}</p><ul class="list" style="margin-top:16px">${p[4].map(x=>`<li>${I('i-check')}${x}</li>`).join('')}</ul></div>`;
-  $$('.p-tab').forEach(b=>b.onclick=()=>{pi=+b.dataset.i;renderPersona();window.gsap&&gsap.from('#pPanel>*',{y:20,opacity:0,duration:.5,stagger:.08,ease:'power2.out'})});
+  $$('.p-tab').forEach(b=>b.onclick=()=>{pi=+b.dataset.i;renderPersona();window.gsap&&gsap.fromTo('#pPanel>*',{y:20,opacity:0},{y:0,opacity:1,duration:.5,stagger:.08,ease:'power2.out'})});
   bindWA($('#pPanel'));
 }
 renderPersona();
@@ -968,7 +970,7 @@ function renderCalc(){
   $$('#calcCat button').forEach(b=>b.onclick=()=>{ck=b.dataset.k;renderCalc();flash()});
   bindWA($('#calcOut'));
 }
-const flash=()=>window.gsap&&gsap.from('#calcOut .c-row b',{y:12,opacity:0,duration:.4,stagger:.06});
+const flash=()=>window.gsap&&gsap.fromTo('#calcOut .c-row b',{y:12,opacity:0},{y:0,opacity:1,duration:.4,stagger:.06});
 renderCalc();
 
 $('#servicesGrid').innerHTML=SERVICES.map((s,i)=>`<div class="card hover"><div class="icon-box ${i%2?'g':''}">${I(s[0])}</div><h3>${s[1]}</h3><p class="muted" style="margin-top:6px">${s[2]}</p><div style="margin-top:18px;display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:14.5px">${I('i-check','style="width:18px;height:18px;color:var(--green)"')}<span><b>تستلم:</b> ${s[3]}</span></div></div>`).join('');
@@ -982,7 +984,7 @@ function renderMajors(){
   const L=MAJORS.filter(m=>(mfv==='الكل'||m[1]===mfv)&&(!q||m[0].includes(q)));
   $('#majorsGrid').innerHTML=L.length?L.map(m=>`<div class="card major hover"><h3>${m[0]}</h3><div class="meta"><span class="chip ${m[1]==='صحي'?'health':''}">${m[1]==='صحي'?'صحي · يحتاج تصنيف مهني':m[1]}</span></div><div class="meta">${m[2].map(k=>`<span class="chip">${F(k)}${COUNTRIES[k].name}</span>`).join('')}</div><a data-wa="السلام عليكم، أبي أدرس ${m[0]}، وش الدول والجامعات المعتمدة؟" href="#">اسألنا عن ${m[0]} ${I('i-arrow','style="width:16px;height:16px"')}</a></div>`).join(''):`<div class="card"><p class="muted">ما لقينا "${q}". <a style="color:var(--green)" data-wa="السلام عليكم، أبي أدرس ${q}" href="#">اسألنا عنه مباشرة</a></p></div>`;
   bindWA($('#majorsGrid'));
-  window.gsap&&gsap.from('#majorsGrid>.card',{y:24,opacity:0,duration:.5,stagger:.03,ease:'power2.out'});
+  $$('#majorsGrid>.card').forEach((c,i)=>{c.style.setProperty('--d',Math.min(i,14)*30+'ms');c.classList.add('pop')});
 }
 $('#mq').addEventListener('input',renderMajors);renderMajors();
 
@@ -1007,7 +1009,7 @@ function renderCountry(k){
   <section class="pad"><div class="wrap"><div class="cta reveal-up"><div><h2>جاهز تبدأ في ${c.name}؟</h2><p>أرسل تخصصك ومعدلك، ونرد عليك بالجامعات المعتمدة والتكلفة.</p></div><a class="btn btn-gold" data-wa="السلام عليكم، أبي أدرس في ${c.name}. تخصصي: " href="#">${I('i-wa','style="fill:currentColor;stroke:none"')}ابدأ على واتساب</a></div></div></section>`;
   const draw=()=>{$('#docTabs').innerHTML=Object.keys(c.docs).map(t=>`<button type="button" class="${t===dt?'on':''}">${t}</button>`).join('');
    $('#docList').innerHTML=`<ul class="list" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${c.docs[dt].map(d=>`<li>${I('i-check')}${d}</li>`).join('')}</ul>`;
-   $$('#docTabs button').forEach(b=>b.onclick=()=>{dt=b.textContent;draw();window.gsap&&gsap.from('#docList li',{x:20,opacity:0,stagger:.05,duration:.4})})};
+   $$('#docTabs button').forEach(b=>b.onclick=()=>{dt=b.textContent;draw();window.gsap&&gsap.fromTo('#docList li',{x:20,opacity:0},{x:0,opacity:1,stagger:.05,duration:.4})})};
   draw();
 }
 
@@ -1098,9 +1100,9 @@ function splitWords(el){if(el.dataset.split)return;el.dataset.split=1;
 
 function commonMotion(root){
   const $$=(q,r)=>[...(r||document).querySelectorAll(q)].filter(e=>!e.closest('#hero'));
-  $$('.split',root).forEach(el=>{splitWords(el);gsap.from($$('.w>span',el),{yPercent:110,duration:1,ease:'power4.out',stagger:.06,scrollTrigger:{trigger:el,start:'top 94%'}})});
-  $$('.reveal-up',root).forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%'}}));
-  $$('.stagger',root).forEach(el=>gsap.from(el.children,{y:50,opacity:0,duration:.9,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:el,start:'top 92%'}}));
+  $$('.split',root).forEach(el=>{splitWords(el);gsap.fromTo($$('.w>span',el),{yPercent:110},{yPercent:0,duration:1,ease:'power4.out',stagger:.06,scrollTrigger:{trigger:el,start:'top 94%'}})});
+  $$('.reveal-up',root).forEach(el=>gsap.fromTo(el,{y:40,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%'}}));
+  $$('.stagger',root).forEach(el=>gsap.fromTo(el.children,{y:50,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:el,start:'top 92%'}}));
   $$('[data-count]',root).forEach(el=>{const n=+el.dataset.count;const o={v:0};gsap.to(o,{v:n,duration:2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%'},onUpdate:()=>el.textContent=Math.round(o.v).toLocaleString('en-US')})});
   $$('.parallax',root).forEach(img=>gsap.fromTo(img,{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:img.parentElement,scrub:true}}));
   $$('.scene',root).forEach(sc=>{const ps=$$('.d',sc);ps.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():400;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});gsap.to(ps,{strokeDashoffset:0,duration:2.2,ease:'power2.inOut',stagger:.12,scrollTrigger:{trigger:sc,start:'top 85%'}});const sun=$('.sun',sc);if(sun)gsap.from(sun,{attr:{cy:200},opacity:0,duration:2,ease:'power2.out',scrollTrigger:{trigger:sc,start:'top 85%'}});
