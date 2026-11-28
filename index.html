@@ -119,7 +119,10 @@ section{position:relative}
 .device .bar i{width:6px;height:6px;border-radius:50%;background:#2B4A6B}
 .screen{width:100%;height:100%;border-radius:12px;background:var(--bg);color:var(--ink);overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr}
 @media(max-width:700px){.screen{grid-template-columns:1fr}.screen .scr-side{display:none}.device{aspect-ratio:9/14;width:min(380px,86vw)}}
-.scr-side{background:var(--navy);color:#fff;padding:clamp(16px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.scr-side{position:relative;overflow:hidden;isolation:isolate;background:var(--navy);color:#fff;padding:clamp(16px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.scr-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04)}
+.scr-side::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,22,42,.92) 0%,rgba(6,22,42,.55) 45%,rgba(6,22,42,.15) 100%)}
+.scr-side{justify-content:flex-end!important}
 .scr-side .disp{font-size:clamp(18px,2.4vw,30px);font-weight:800;line-height:1.35}
 .scr-main{padding:clamp(14px,2.6vw,30px);display:flex;flex-direction:column;justify-content:center}
 .rp-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
@@ -479,7 +482,7 @@ footer a{transition:.2s}footer a:hover{color:#fff}
         <div class="rp-row"><span>نوع الدراسة: انتظام بالحضور</span><span class="okb zr"><svg class="ico" style="width:14px;height:14px"><use href="#i-check"/></svg>يتعادل</span></div>
         <div class="rp-row" style="border:0"><span>التكلفة الكاملة للسنة الأولى</span><b class="zr" style="font-family:Almarai">مكتوبة بالتفصيل</b></div>
       </div>
-      <div class="scr-side"><span style="color:var(--gold-2);font-size:13px">ضمان خطوة</span><div class="disp">قبل القبول..<br>نضمن الاعتماد</div><p style="color:#B4C3D2;font-size:clamp(12px,1.2vw,15px)">وإذا طلع خطأ منّا في التحقق، نرجّع رسوم الخدمة حسب العقد.</p></div>
+      <div class="scr-side"><video class="scr-vid" src="https://videos.pexels.com/video-files/6083362/6083362-sd_540_960_24fps.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><span style="color:var(--gold-2);font-size:13px">ضمان خطوة</span><div class="disp">قبل القبول..<br>نضمن الاعتماد</div><p style="color:#B4C3D2;font-size:clamp(12px,1.2vw,15px)">وإذا طلع خطأ منّا في التحقق، نرجّع رسوم الخدمة حسب العقد.</p></div>
     </div>
   </div>
   <div class="zoom-caps">
