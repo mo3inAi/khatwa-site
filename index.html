@@ -92,6 +92,27 @@ section{position:relative}
 .trust .seal{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(233,184,90,.6);color:var(--gold-2);background:radial-gradient(circle,rgba(202,143,26,.18),transparent 70%);flex:none}
 .trust .seal .ico{width:17px;height:17px}
 .trust b{color:var(--gold-2);font-weight:700}
+.vr-wrap{position:relative;z-index:2;width:min(1120px,92vw);display:flex;flex-direction:column;gap:clamp(14px,2.6vh,26px)}
+.vr-head{text-align:center}
+.vr-kick{display:block;font-family:Almarai;font-weight:800;font-size:clamp(22px,2.6vw,36px);color:var(--gold-2);text-shadow:0 0 30px rgba(202,143,26,.45);margin-bottom:4px}
+.vr-head h2{color:#fff;font-size:clamp(24px,2.8vw,40px)}
+.vr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,16px)}
+.vr{display:flex;align-items:center;gap:14px;padding:clamp(14px,1.8vw,22px);border-radius:20px;background:linear-gradient(160deg,rgba(30,30,30,.92),rgba(12,12,12,.94));border:1px solid rgba(233,184,90,.35);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);position:relative;overflow:hidden}
+.vr::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(233,184,90,.10) 50%,transparent 65%);transform:translateX(-120%);animation:vrShine 5s ease-in-out infinite}
+.vr.wide{grid-column:1/-1}
+.vr-t{flex:1;min-width:0}.vr-t b{display:block;font-family:Almarai;font-weight:800;color:#fff;font-size:clamp(15px,1.35vw,19px);line-height:1.45}.vr-t small{display:block;color:#B9B4AA;font-size:13.5px;margin-top:2px}
+.vr-ic{position:relative;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(202,143,26,.14);box-shadow:0 0 30px rgba(202,143,26,.3)}
+.vr-ic .ico{width:26px;height:26px;color:var(--gold-2);stroke-dasharray:120;stroke-dashoffset:0}
+.vr-ring{position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed rgba(233,184,90,.6);animation:spin 9s linear infinite}
+.vr.top .vr-ic{width:66px;height:66px}.vr.top .vr-ic .ico{width:30px;height:30px}
+.stamp{font-family:Almarai;font-weight:800;font-size:13px;color:var(--gold-2);border:1.5px solid var(--gold);border-radius:10px;padding:6px 12px;transform:rotate(-6deg);letter-spacing:.3px}
+.vr .okb{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12.5px;font-weight:700;color:#1A1405;background:linear-gradient(135deg,var(--gold-2),var(--gold));padding:4px 10px;border-radius:99px}.vr .okb .ico{width:13px;height:13px}
+.vr.cta{border-color:rgba(233,184,90,.7);box-shadow:0 0 0 1px rgba(202,143,26,.25),0 0 60px rgba(202,143,26,.18)}
+.vr-btns{display:flex;gap:10px;flex-wrap:wrap}.vr-btns .btn{padding:12px 20px;font-size:15px}.vr-btns .ico{width:18px;height:18px}.vr-btns .btn-gold .ico{stroke:#1A1405}
+@keyframes vrShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media(max-width:900px){.vr-grid{grid-template-columns:1fr;gap:8px}.vr{padding:11px 13px;gap:11px;border-radius:16px}.vr-ic,.vr.top .vr-ic{width:42px;height:42px}.vr-ic .ico,.vr.top .vr-ic .ico{width:20px;height:20px}.vr-t b{font-size:14.5px}.vr-t small{font-size:12px}.stamp{font-size:11px;padding:4px 8px}.vr.cta{flex-wrap:wrap}.vr-btns{width:100%}.vr-btns .btn{flex:1;padding:10px 10px;font-size:14px;justify-content:center}.vr-head h2{font-size:23px}.vr-kick{font-size:22px}.zoom{padding:76px 0 12px}}
+.reduced .vr::after,.reduced .vr-ring{animation:none}
+
 .kbig{display:inline-flex;align-items:center;gap:8px;font-family:Almarai;font-weight:800;font-size:clamp(16px,1.6vw,21px);color:#1A1405;background:linear-gradient(135deg,var(--gold-2),var(--gold));padding:8px 22px;border-radius:99px;margin-bottom:16px;box-shadow:0 10px 30px rgba(202,143,26,.35)}
 .center .kbig{margin-inline:auto}.kbig.glow{font-size:clamp(20px,2.2vw,30px);padding:12px 30px;animation:kGlow 2.6s ease-in-out infinite}
 @keyframes kGlow{0%,100%{box-shadow:0 10px 30px rgba(202,143,26,.35)}50%{box-shadow:0 0 0 6px rgba(202,143,26,.15),0 14px 50px rgba(202,143,26,.65)}}
@@ -515,8 +536,6 @@ footer a{transition:.2s}footer a:hover{color:#fff}
 <section class="hero" id="hero">
   <div class="hslider" id="heroSlider">
     <div class="hs-slide on" data-i="0"><div class="fmap-box" style="aspect-ratio:1040/520"><svg class="fmap" viewBox="0 0 1040 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="land" d="M61 516h0M83 516h0M106 516h0M128 516h0M150 516h0M173 516h0M195 516h0M217 516h0M240 516h0M262 516h0M284 516h0M307 516h0M50 494h0M72 494h0M94 494h0M117 494h0M139 494h0M161 494h0M183 494h0M205 494h0M228 494h0M250 494h0M272 494h0M294 494h0M1004 494h0M1026 494h0M42 472h0M64 472h0M86 472h0M108 472h0M130 472h0M152 472h0M174 472h0M197 472h0M219 472h0M241 472h0M263 472h0M285 472h0M307 472h0M970 472h0M37 450h0M59 450h0M81 450h0M103 450h0M125 450h0M147 450h0M169 450h0M191 450h0M213 450h0M235 450h0M257 450h0M279 450h0M301 450h0M940 450h0M962 450h0M1028 450h0M12 428h0M34 428h0M56 428h0M78 428h0M100 428h0M122 428h0M144 428h0M166 428h0M188 428h0M210 428h0M232 428h0M254 428h0M276 428h0M298 428h0M320 428h0M936 428h0M1024 428h0M35 406h0M57 406h0M79 406h0M101 406h0M123 406h0M145 406h0M167 406h0M189 406h0M211 406h0M233 406h0M255 406h0M277 406h0M299 406h0M321 406h0M343 406h0M365 406h0M915 406h0M937 406h0M959 406h0M1025 406h0M16 384h0M38 384h0M60 384h0M82 384h0M104 384h0M126 384h0M148 384h0M170 384h0M192 384h0M214 384h0M236 384h0M258 384h0M280 384h0M302 384h0M324 384h0M346 384h0M368 384h0M390 384h0M897 384h0M942 384h0M0 362h0M22 362h0M44 362h0M66 362h0M88 362h0M110 362h0M132 362h0M154 362h0M177 362h0M199 362h0M221 362h0M243 362h0M265 362h0M287 362h0M309 362h0M331 362h0M353 362h0M376 362h0M398 362h0M928 362h0M8 340h0M31 340h0M53 340h0M75 340h0M97 340h0M119 340h0M142 340h0M164 340h0M186 340h0M208 340h0M231 340h0M253 340h0M275 340h0M297 340h0M319 340h0M342 340h0M364 340h0M386 340h0M408 340h0M719 340h0M919 340h0M20 318h0M42 318h0M65 318h0M87 318h0M109 318h0M132 318h0M154 318h0M177 318h0M199 318h0M221 318h0M244 318h0M266 318h0M288 318h0M311 318h0M333 318h0M355 318h0M378 318h0M400 318h0M422 318h0M691 318h0M981 318h0M12 296h0M35 296h0M57 296h0M80 296h0M102 296h0M125 296h0M147 296h0M170 296h0M192 296h0M215 296h0M237 296h0M260 296h0M282 296h0M305 296h0M327 296h0M350 296h0M688 296h0M710 296h0M913 296h0M958 296h0M981 296h0M1003 296h0M7 274h0M30 274h0M52 274h0M75 274h0M98 274h0M121 274h0M143 274h0M166 274h0M189 274h0M212 274h0M234 274h0M257 274h0M280 274h0M302 274h0M325 274h0M371 274h0M393 274h0M666 274h0M689 274h0M712 274h0M916 274h0M939 274h0M962 274h0M984 274h0M1007 274h0M4 252h0M27 252h0M50 252h0M73 252h0M96 252h0M119 252h0M142 252h0M165 252h0M188 252h0M211 252h0M234 252h0M257 252h0M280 252h0M303 252h0M349 252h0M372 252h0M395 252h0M418 252h0M441 252h0M671 252h0M694 252h0M717 252h0M740 252h0M878 252h0M901 252h0M924 252h0M947 252h0M970 252h0M993 252h0M5 230h0M28 230h0M51 230h0M74 230h0M98 230h0M121 230h0M144 230h0M168 230h0M191 230h0M214 230h0M237 230h0M261 230h0M284 230h0M354 230h0M377 230h0M400 230h0M423 230h0M447 230h0M470 230h0M493 230h0M656 230h0M679 230h0M703 230h0M726 230h0M749 230h0M866 230h0M889 230h0M912 230h0M935 230h0M959 230h0M8 208h0M31 208h0M55 208h0M79 208h0M102 208h0M126 208h0M149 208h0M173 208h0M197 208h0M220 208h0M244 208h0M267 208h0M291 208h0M315 208h0M338 208h0M362 208h0M385 208h0M409 208h0M433 208h0M456 208h0M480 208h0M503 208h0M621 208h0M668 208h0M692 208h0M716 208h0M739 208h0M763 208h0M786 208h0M857 208h0M881 208h0M904 208h0M928 208h0M952 208h0M975 208h0M1022 208h0M14 186h0M38 186h0M62 186h0M86 186h0M110 186h0M134 186h0M158 186h0M182 186h0M206 186h0M229 186h0M253 186h0M325 186h0M349 186h0M373 186h0M397 186h0M421 186h0M445 186h0M469 186h0M493 186h0M613 186h0M637 186h0M661 186h0M685 186h0M709 186h0M733 186h0M757 186h0M781 186h0M805 186h0M829 186h0M853 186h0M877 186h0M901 186h0M925 186h0M949 186h0M973 186h0M997 186h0M1021 186h0M23 164h0M47 164h0M72 164h0M96 164h0M120 164h0M145 164h0M169 164h0M194 164h0M218 164h0M242 164h0M291 164h0M316 164h0M340 164h0M364 164h0M389 164h0M413 164h0M511 164h0M535 164h0M559 164h0M584 164h0M608 164h0M633 164h0M657 164h0M681 164h0M706 164h0M730 164h0M755 164h0M779 164h0M803 164h0M828 164h0M852 164h0M877 164h0M901 164h0M925 164h0M950 164h0M974 164h0M999 164h0M1023 164h0M10 142h0M35 142h0M60 142h0M85 142h0M110 142h0M135 142h0M159 142h0M184 142h0M209 142h0M234 142h0M259 142h0M284 142h0M309 142h0M333 142h0M358 142h0M383 142h0M458 142h0M483 142h0M508 142h0M532 142h0M557 142h0M582 142h0M607 142h0M632 142h0M657 142h0M682 142h0M707 142h0M731 142h0M756 142h0M781 142h0M806 142h0M831 142h0M856 142h0M881 142h0M905 142h0M930 142h0M955 142h0M980 142h0M1005 142h0M1030 142h0M0 120h0M25 120h0M51 120h0M76 120h0M101 120h0M127 120h0M152 120h0M178 120h0M203 120h0M228 120h0M254 120h0M279 120h0M305 120h0M330 120h0M356 120h0M381 120h0M406 120h0M432 120h0M457 120h0M483 120h0M508 120h0M533 120h0M559 120h0M584 120h0M610 120h0M635 120h0M660 120h0M686 120h0M711 120h0M737 120h0M762 120h0M787 120h0M813 120h0M838 120h0M864 120h0M889 120h0M914 120h0M940 120h0M965 120h0M991 120h0M1016 120h0M18 98h0M44 98h0M70 98h0M122 98h0M148 98h0M278 98h0M304 98h0M330 98h0M356 98h0M382 98h0M408 98h0M434 98h0M460 98h0M486 98h0M512 98h0M538 98h0M564 98h0M590 98h0M616 98h0M642 98h0M668 98h0M694 98h0M720 98h0M746 98h0M772 98h0M798 98h0M824 98h0M850 98h0M876 98h0M902 98h0M928 98h0M954 98h0M980 98h0M1006 98h0M1032 98h0M13 76h0M280 76h0M306 76h0M333 76h0M360 76h0M386 76h0M413 76h0M440 76h0M466 76h0M493 76h0M520 76h0M546 76h0M573 76h0M600 76h0M626 76h0M653 76h0M680 76h0M706 76h0M733 76h0M760 76h0M786 76h0M813 76h0M840 76h0M866 76h0M893 76h0M920 76h0M946 76h0M973 76h0M1000 76h0M1026 76h0M11 54h0M148 54h0M257 54h0M285 54h0M312 54h0M340 54h0M367 54h0M394 54h0M422 54h0M449 54h0M477 54h0M504 54h0M532 54h0M559 54h0M586 54h0M614 54h0M641 54h0M669 54h0M696 54h0M723 54h0M751 54h0M778 54h0M806 54h0M833 54h0M860 54h0M888 54h0M915 54h0M943 54h0M970 54h0M997 54h0M1025 54h0M209 32h0M237 32h0M265 32h0M294 32h0M322 32h0M350 32h0M378 32h0M407 32h0M463 32h0M491 32h0M519 32h0M548 32h0M576 32h0M604 32h0M632 32h0M661 32h0M689 32h0M717 32h0M745 32h0M774 32h0M802 32h0M830 32h0M858 32h0M886 32h0M915 32h0M943 32h0M971 32h0M999 32h0M1028 32h0M73 10h0M131 10h0M161 10h0M190 10h0M219 10h0M248 10h0M277 10h0M335 10h0M365 10h0M394 10h0M481 10h0M510 10h0M539 10h0M569 10h0M598 10h0M627 10h0M656 10h0M685 10h0M714 10h0M744 10h0M773 10h0M802 10h0M831 10h0M860 10h0M889 10h0M918 10h0M948 10h0M977 10h0M1006 10h0M1035 10h0"/><path class="arc" d="M312 205 Q272 110 232 120"/><path class="arc" d="M312 205 Q296 103 279 100"/><path class="arc" d="M312 205 Q369 126 426 158"/><path class="arc" d="M312 205 Q624 4 937 389"/><circle class="pl" cx="232" cy="120" r="7"/><circle class="pd" cx="232" cy="120" r="5"/><circle class="pl" cx="279" cy="100" r="7"/><circle class="pd" cx="279" cy="100" r="5"/><circle class="pl" cx="426" cy="158" r="7"/><circle class="pd" cx="426" cy="158" r="5"/><circle class="pl" cx="937" cy="389" r="7"/><circle class="pd" cx="937" cy="389" r="5"/><circle class="home-d" cx="312" cy="205" r="8"/></svg><span class="fpin l" style="left:22.35%;top:23.00%"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-egypt"/></svg></span>مصر</span><span class="fpin t" style="left:26.86%;top:19.33%"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-jordan"/></svg></span>الأردن</span><span class="fpin r" style="left:40.95%;top:30.33%"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-bahrain"/></svg></span>البحرين</span><span class="fpin t" style="left:90.09%;top:74.73%"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-malaysia"/></svg></span>ماليزيا</span><span class="fpin home b" style="left:30.00%;top:39.42%"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-saudi"/></svg></span>السعودية</span></div><div class="hs-cap">من السعودية إلى 4 دول.. <b>جامعات معتمدة من وزارة التعليم</b></div></div>
-    <div class="hs-slide" data-i="1"><div class="hs-cta"><span class="hs-badge">استشارة مجانية</span><h2>جاهز تاخذ أول خطوة؟</h2><p>انضم لأكثر من 1,800 طالب سنوياً.. بدون أي التزام.</p><a class="btn wa-btn" data-wa="السلام عليكم، أبي أبدأ استشارة مجانية" href="#"><svg class="ico"><use href="#i-wa"/></svg>كلّمنا على واتساب</a></div></div>
-    <div class="hs-dots"><button aria-label="الخريطة" class="on"></button><button aria-label="ابدأ"></button></div>
   </div>
   <div class="grain"></div>
   <div class="wrap hero-in">
@@ -542,24 +561,15 @@ footer a{transition:.2s}footer a:hover{color:#fff}
 <section class="zoom" id="zoom">
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="zbig" id="zBig" aria-hidden="true"><span>قبل ما</span><span class="fill">تدفع</span><span>ريال</span></div>
-  <div class="zoom-intro"><span class="kicker" style="color:var(--gold-2)">قبل ما تدفع ريال</span><h2 class="disp" style="color:#fff">هذا اللي يوصلك منّا أول شي</h2></div>
-  <div class="device" id="device"><div class="bar"><i></i></div>
-    <div class="screen">
-      <div class="scr-main">
-        <div class="rp-head"><div><b>تقرير التحقق من الاعتماد</b><div class="muted" style="font-size:12.5px">باسم الطالب · قبل الدفع</div></div><span class="seal"><svg class="ico"><use href="#i-shield"/></svg></span></div>
-        <div class="rp-row"><span>الجامعة في قائمة الوزارة الموصى بها</span><span class="okb zr"><svg class="ico" style="width:14px;height:14px"><use href="#i-check"/></svg>مؤكد</span></div>
-        <div class="rp-row"><span>التخصص مدرج للدرجة المطلوبة</span><span class="okb zr"><svg class="ico" style="width:14px;height:14px"><use href="#i-check"/></svg>مؤكد</span></div>
-        <div class="rp-row"><span>نوع الدراسة: انتظام بالحضور</span><span class="okb zr"><svg class="ico" style="width:14px;height:14px"><use href="#i-check"/></svg>يتعادل</span></div>
-        <div class="rp-row" style="border:0"><span>التكلفة الكاملة للسنة الأولى</span><b class="zr" style="font-family:Almarai">مكتوبة بالتفصيل</b></div>
-      </div>
-      <div class="scr-side"><div class="mgs" aria-hidden="true"><i class="mg-ring"></i><div class="mg" style="animation-delay:0.0s"><span class="mg-ic"><svg class="ico" style="animation-delay:0.0s"><use href="#i-building"/></svg></span><b>الجامعة معتمدة</b></div><div class="mg" style="animation-delay:2.2s"><span class="mg-ic"><svg class="ico" style="animation-delay:2.2s"><use href="#i-book"/></svg></span><b>التخصص في قائمة الوزارة</b></div><div class="mg" style="animation-delay:4.4s"><span class="mg-ic"><svg class="ico" style="animation-delay:4.4s"><use href="#i-clock"/></svg></span><b>انتظام بالحضور</b></div><div class="mg" style="animation-delay:6.6000000000000005s"><span class="mg-ic"><svg class="ico" style="animation-delay:6.6000000000000005s"><use href="#i-receipt"/></svg></span><b>التكلفة مكتوبة</b></div></div><span style="color:var(--gold-2);font-size:13px">ضمان خطوة</span><div class="disp">قبل القبول..<br>نضمن الاعتماد</div><p style="color:#B9B4AA;font-size:clamp(12px,1.2vw,15px)">وإذا طلع خطأ منّا في التحقق، نرجّع رسوم الخدمة حسب العقد.</p></div>
+  <div class="vr-wrap">
+    <div class="vr-head"><span class="vr-kick">قبل ما تدفع ريال</span><h2>هذا اللي يوصلك منّا أول شي</h2></div>
+    <div class="vr-grid">
+      <div class="vr wide top"><span class="vr-ic"><i class="vr-ring"></i><svg class="ico"><use href="#i-shield"/></svg></span><div class="vr-t"><b>تقرير التحقق من الاعتماد</b><small>باسم الطالب · قبل الدفع</small></div><span class="stamp">مكتوب ومختوم</span></div>
+      <div class="vr"><span class="vr-ic"><i class="vr-ring"></i><svg class="ico"><use href="#i-building"/></svg></span><div class="vr-t"><b>الجامعة في قائمة الوزارة الموصى بها</b></div><span class="okb"><svg class="ico"><use href="#i-check"/></svg>مؤكد</span></div>
+      <div class="vr"><span class="vr-ic"><i class="vr-ring"></i><svg class="ico"><use href="#i-book"/></svg></span><div class="vr-t"><b>التخصص مدرج للدرجة المطلوبة</b></div><span class="okb"><svg class="ico"><use href="#i-check"/></svg>مؤكد</span></div>
+      <div class="vr"><span class="vr-ic"><i class="vr-ring"></i><svg class="ico"><use href="#i-clock"/></svg></span><div class="vr-t"><b>نوع الدراسة: انتظام بالحضور</b></div><span class="okb"><svg class="ico"><use href="#i-check"/></svg>يتعادل</span></div>
+      <div class="vr wide cta"><span class="vr-ic"><i class="vr-ring"></i><svg class="ico"><use href="#i-receipt"/></svg></span><div class="vr-t"><b>التكلفة الكاملة للسنة الأولى</b><small>مكتوبة بالتفصيل قبل أي دفعة: رسوم الجامعة، السكن، والمعيشة.</small></div><div class="vr-btns"><a class="btn btn-gold" href="#" data-goto="#calc-sec"><svg class="ico"><use href="#i-receipt"/></svg>احسب تكلفتك</a><a class="btn wa-btn" data-wa="السلام عليكم، أبي أعرف التكلفة الكاملة للسنة الأولى" href="#"><svg class="ico"><use href="#i-wa"/></svg>اسألنا على واتساب</a></div></div>
     </div>
-  </div>
-  <div class="zoom-caps">
-    <div class="cap" data-i="0">نتأكد إن جامعتك في قائمة وزارة التعليم</div>
-    <div class="cap" data-i="1">وإن تخصصك نفسه معتمد للدرجة اللي تبيها</div>
-    <div class="cap" data-i="2">وإن نوع دراستك يتعادل بعد التخرج</div>
-    <div class="cap" data-i="3">والتكلفة الكاملة.. مكتوبة قبل ما تدفع</div>
   </div>
 </section>
 
@@ -897,16 +907,13 @@ $('#hzTrack').innerHTML=Object.entries(COUNTRIES).map(([k,c],i)=>`
   ${sceneSVG(k)}</div></div>`).join('');
 $('#hzDots').innerHTML=Object.keys(COUNTRIES).map(()=>'<i><b></b></i>').join('');
 
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(!g)return;e.preventDefault();const t=$(g.dataset.goto);if(!t)return;const y=t.getBoundingClientRect().top+scrollY-70;window.lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:'smooth'})});
 (function(){const mk=lite=>{const d=document.createElement('div');d.className='fx'+(lite?' lite':'');d.setAttribute('aria-hidden','true');let h=lite?'<i class="o o1"></i>':'<i class="o o1"></i><i class="o o2"></i><i class="gr"></i><i class="ring r1"></i><i class="ring r2"></i>';
     for(let i=0;i<(lite?0:2);i++)h+=`<i class="ln" style="top:${18+i*30}%;animation-delay:${i*2.3}s"></i>`;
     for(let i=0;i<(lite?0:(innerWidth<700?5:9));i++)h+=`<i class="sp" style="left:${(i*61)%100}%;animation-duration:${9+(i*7)%9}s;animation-delay:${-(i*1.7)%12}s;width:${2+i%3}px;height:${2+i%3}px"></i>`;d.innerHTML=h;return d};
   ['#zoom','#hz','#journey','#gate'].forEach(q=>{const s=document.querySelector(q);if(s){s.classList.add('has-fx');s.prepend(mk(false))}});
   document.querySelectorAll('#p-home section.pad').forEach(s=>{s.classList.add('has-fx');s.prepend(mk(true))});
   const io=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelector(':scope>.fx')?.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});document.querySelectorAll('.has-fx').forEach(s=>{s.querySelector(':scope>.fx')?.classList.add('off');io.observe(s)});})();
-(function(){const hs=$('#heroSlider');if(!hs)return;const sl=$$('.hs-slide',hs),db=$$('.hs-dots button',hs);let i=0,tm;
-  const go=n=>{i=n;sl.forEach((x,k)=>x.classList.toggle('on',k===i));db.forEach((x,k)=>x.classList.toggle('on',k===i))};
-  const start=()=>{clearInterval(tm);tm=setInterval(()=>go((i+1)%sl.length),5200)};db.forEach((b,k)=>b.addEventListener('click',()=>{go(k);start()}));
-  new IntersectionObserver(es=>{if(es[0].isIntersecting)start();else clearInterval(tm)}).observe(hs)})();
 $('#mTiles').innerHTML=GATE_TILES.map((m,i)=>`<a class="mtile" data-wa="السلام عليكم، أبي أدرس ${m[1]}، وش الدول والجامعات المعتمدة؟" href="#"><span class="mt-ic" style="animation-delay:${-(i*.37)}s"><svg class="ico"><use href="#${m[0]}"/></svg></span><b>${m[1]}<small>${m[2]}</small></b></a>`).join('');
 
 const JSTEPS=[['1','استشارة مجانية','نسمع منك: معدلك، والتخصص، والميزانية.','منك: الشهادة والمعدل'],['2','التحقق المكتوب','نتأكد من اعتماد الجامعة والتخصص ونرسل التكلفة.','منك: الموافقة على الخطة'],['3','التقديم والتوثيق','القبول، والتوثيقات، والتأشيرة، وموافقة الوزارة.','منك: الأوراق الأصلية'],['4','الوصول والاستقبال','نستقبلك في المطار ونوصلك لسكنك.','منك: تذكرة السفر بس'],['5','المتابعة لين التخرج','تقرير دوري لك ولولي أمرك.','وأنت تركّز على دراستك']];
@@ -1089,14 +1096,13 @@ function homeMotion(){
 
   // zoom screen: big word grows in as you scroll toward it
   gsap.fromTo('#zBig span',{scale:1.9,opacity:0,yPercent:20},{scale:1,opacity:1,yPercent:0,stagger:.15,ease:'power2.out',scrollTrigger:{trigger:'#zoom',start:'top 95%',end:'top 10%',scrub:true}});
-  const zt=gsap.timeline({scrollTrigger:{trigger:'#zoom',start:'top top',end:'+=220%',scrub:1,pin:true}});
-  zt.fromTo('#device',{scale:.8,rotateX:12,y:30,opacity:1},{scale:.88,rotateX:0,y:40,opacity:1,duration:1,ease:'power2.out'})
-    .to('.zoom-intro',{opacity:0,y:-40,duration:.5},'<.4')
-    .to('#zBig',{opacity:.28,scale:1.08,duration:1},'<')
-    .to('#device',{scale:innerWidth<700?1.02:1.18,y:0,duration:1})
-    .from('#device .zr',{scale:0,opacity:0,stagger:.6,duration:.4,ease:'back.out(2)'},'+=.1');
-  $$('.cap').forEach((c,i)=>{zt.to(c,{opacity:1,y:0,duration:.25},1.6+i*.6).to(c,{opacity:0,duration:.25},1.6+i*.6+.5)});
-  zt.to({},{duration:.4});
+  const zt=gsap.timeline({scrollTrigger:{trigger:'#zoom',start:'top top',end:'+=200%',scrub:1,pin:true}});
+  zt.to('#zBig',{opacity:.16,scale:1.06,duration:.8},0);
+  $$('#zoom .vr').forEach((c,i)=>{const t=.2+i*.75;
+    zt.fromTo(c,{opacity:0,y:60,scale:.9},{opacity:1,y:0,scale:1,duration:.6,ease:'back.out(1.6)'},t)
+      .fromTo($('.vr-ic .ico',c),{strokeDashoffset:120},{strokeDashoffset:0,duration:.6,ease:'none'},t+.15);
+    const b=$('.okb,.stamp,.vr-btns',c);if(b)zt.fromTo(b,{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:'back.out(2.5)'},t+.45)});
+  zt.to({},{duration:.6});
 
   // horizontal countries
   const track=$('#hzTrack');const panels=$$('.panel',track);
@@ -1166,7 +1172,7 @@ function route(){
   $$('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+h));
   $('#links').classList.remove('open');bindWA();
   if(!hasG||reduce){
-    $$('.gate-photo').forEach(e=>e.style.clipPath='none');$$('.gate-ring').forEach(e=>e.style.display='none');$$('.gate-shade,.mtile,.gate-cta,#innerWorld .msg,.jstep').forEach(e=>{e.style.opacity=1});return}
+    $$('.gate-photo').forEach(e=>e.style.clipPath='none');$$('.gate-ring').forEach(e=>e.style.display='none');$$('.gate-shade,.mtile,.gate-cta,#innerWorld .msg,.jstep,#zoom .vr').forEach(e=>{e.style.opacity=1});return}
   requestAnimationFrame(()=>{
     if(COUNTRIES[h])countryMotion();
     else if((ROUTES[h]||'p-home')==='p-home')homeMotion();
