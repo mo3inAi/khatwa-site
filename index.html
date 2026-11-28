@@ -127,7 +127,14 @@ section{position:relative}
 .screen{width:100%;height:100%;border-radius:12px;background:var(--bg);color:var(--ink);overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr}
 @media(max-width:700px){.screen{grid-template-columns:1fr}.screen .scr-side{display:none}.device{aspect-ratio:9/14;width:min(380px,86vw)}}
 .scr-side{position:relative;overflow:hidden;isolation:isolate;background:var(--navy);color:#fff;padding:clamp(16px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:10px}
-.scr-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04)}
+.scr-reel{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#111}
+.scr-reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.16);transition:opacity 1.3s ease;will-change:transform,opacity}
+.scr-reel img.on{opacity:1}
+.scr-reel img.on.k0{animation:kb0 5.2s linear forwards}.scr-reel img.on.k1{animation:kb1 5.2s linear forwards}.scr-reel img.on.k2{animation:kb2 5.2s linear forwards}
+@keyframes kb0{from{transform:scale(1.2) translate(3%,2%)}to{transform:scale(1.04) translate(-2%,-1%)}}
+@keyframes kb1{from{transform:scale(1.04) translate(-3%,0)}to{transform:scale(1.2) translate(3%,-2%)}}
+@keyframes kb2{from{transform:scale(1.22) translate(0,-3%)}to{transform:scale(1.06) translate(0,2%)}}
+.scr-tag{position:absolute;top:14px;inset-inline-start:14px;z-index:2;font-size:11.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(233,184,90,.45);padding:4px 10px;border-radius:99px;backdrop-filter:blur(6px);transition:opacity .5s}
 .scr-side::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.15) 100%)}
 .scr-side{justify-content:flex-end!important}
 .scr-side .disp{font-size:clamp(18px,2.4vw,30px);font-weight:800;line-height:1.35}
@@ -485,7 +492,7 @@ footer a{transition:.2s}footer a:hover{color:#fff}
         <div class="rp-row"><span>نوع الدراسة: انتظام بالحضور</span><span class="okb zr"><svg class="ico" style="width:14px;height:14px"><use href="#i-check"/></svg>يتعادل</span></div>
         <div class="rp-row" style="border:0"><span>التكلفة الكاملة للسنة الأولى</span><b class="zr" style="font-family:Almarai">مكتوبة بالتفصيل</b></div>
       </div>
-      <div class="scr-side"><video class="scr-vid" src="https://videos.pexels.com/video-files/6083362/6083362-sd_540_960_24fps.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><span style="color:var(--gold-2);font-size:13px">ضمان خطوة</span><div class="disp">قبل القبول..<br>نضمن الاعتماد</div><p style="color:#B9B4AA;font-size:clamp(12px,1.2vw,15px)">وإذا طلع خطأ منّا في التحقق، نرجّع رسوم الخدمة حسب العقد.</p></div>
+      <div class="scr-side"><div class="scr-reel" id="scrReel" aria-hidden="true"></div><span class="scr-tag" id="scrTag"></span><span style="color:var(--gold-2);font-size:13px">ضمان خطوة</span><div class="disp">قبل القبول..<br>نضمن الاعتماد</div><p style="color:#B9B4AA;font-size:clamp(12px,1.2vw,15px)">وإذا طلع خطأ منّا في التحقق، نرجّع رسوم الخدمة حسب العقد.</p></div>
     </div>
   </div>
   <div class="zoom-caps">
@@ -830,6 +837,13 @@ $('#hzTrack').innerHTML=Object.entries(COUNTRIES).map(([k,c],i)=>`
   ${sceneSVG(k)}</div></div>`).join('');
 $('#hzDots').innerHTML=Object.keys(COUNTRIES).map(()=>'<i><b></b></i>').join('');
 
+(function(){const R=[['Cairouni.jpg','جامعة القاهرة · مصر'],['Ain Shams University.JPG','جامعة عين شمس · مصر'],['Faculty of Engineering 1, Jordan University.jpeg','الجامعة الأردنية · الأردن'],['Alexandria University, The Main Building.JPG','جامعة الإسكندرية · مصر'],['JUST - Jordan University of Science and Technology.jpg','جامعة العلوم والتكنولوجيا · الأردن'],['Amphitheatre Kompleks Perdanasiswa UM 2021 alt.jpg','جامعة مالايا · ماليزيا']];
+  const box=$('#scrReel'),tag=$('#scrTag');if(!box)return;box.innerHTML=R.map((r,i)=>`<img alt="" loading="${i?'lazy':'eager'}" src="${IMG(r[0],900)}" onerror="this.dataset.bad=1">`).join('');
+  const ims=$$('img',box);let i=-1,tm=null;
+  const next=()=>{let n=i;for(let k=0;k<ims.length;k++){n=(n+1)%ims.length;if(!ims[n].dataset.bad)break}
+    if(i>=0){const old=ims[i];setTimeout(()=>old.classList.remove('on','k0','k1','k2'),1400)}i=n;const im=ims[i];im.classList.remove('k0','k1','k2');void im.offsetWidth;im.classList.add('on','k'+(i%3));tag.style.opacity=0;setTimeout(()=>{tag.textContent=R[i][1];tag.style.opacity=1},350)};
+  next();const io=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(tm);if(e.isIntersecting)tm=setInterval(next,4200)}));io.observe(box);
+})();
 $('#mTiles').innerHTML=GATE_TILES.map(m=>`<a class="mtile" data-wa="السلام عليكم، أبي أدرس ${m[0]}، وش الدول والجامعات المعتمدة؟" href="#"><img loading="lazy" src="${m[2]}" alt="${m[0]}" onerror="this.remove()"><b>${m[0]}<small>${m[1]}</small></b></a>`).join('');
 
 const JSTEPS=[['1','استشارة مجانية','نسمع منك: معدلك، والتخصص، والميزانية.','منك: الشهادة والمعدل'],['2','التحقق المكتوب','نتأكد من اعتماد الجامعة والتخصص ونرسل التكلفة.','منك: الموافقة على الخطة'],['3','التقديم والتوثيق','القبول، والتوثيقات، والتأشيرة، وموافقة الوزارة.','منك: الأوراق الأصلية'],['4','الوصول والاستقبال','نستقبلك في المطار ونوصلك لسكنك.','منك: تذكرة السفر بس'],['5','المتابعة لين التخرج','تقرير دوري لك ولولي أمرك.','وأنت تركّز على دراستك']];
