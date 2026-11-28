@@ -395,12 +395,12 @@ footer a{transition:.2s}footer a:hover{color:#fff}
 @keyframes waPulse{0%,100%{box-shadow:0 8px 26px rgba(37,211,102,.4)}50%{box-shadow:0 8px 34px rgba(37,211,102,.75)}}
 .has-fx{position:relative;isolation:isolate}
 .fx{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.fx .o{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.fx .o{position:absolute;border-radius:50%;opacity:.55;will-change:transform}
 .fx .o1{width:46vw;height:46vw;background:radial-gradient(circle,rgba(202,143,26,.38),transparent 65%);top:-12vw;inset-inline-end:-10vw;animation:fxA 18s ease-in-out infinite}
 .fx .o2{width:40vw;height:40vw;background:radial-gradient(circle,rgba(233,184,90,.22),transparent 65%);bottom:-14vw;inset-inline-start:-8vw;animation:fxB 22s ease-in-out infinite}
-.fx .gr{position:absolute;inset:-60px;background-image:linear-gradient(rgba(233,184,90,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(233,184,90,.06) 1px,transparent 1px);background-size:60px 60px;animation:fxG 24s linear infinite;mask-image:radial-gradient(ellipse at 50% 50%,#000 20%,transparent 75%)}
+.fx .gr{position:absolute;inset:-60px;background-image:linear-gradient(rgba(233,184,90,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(233,184,90,.06) 1px,transparent 1px);background-size:60px 60px;animation:fxG 24s linear infinite;opacity:.6;will-change:transform}
 .fx .ring{position:absolute;border-radius:50%;border:1px dashed rgba(233,184,90,.22);left:50%;top:50%;translate:-50% -50%}
-.fx .r1{width:min(90vw,900px);aspect-ratio:1;animation:spin 60s linear infinite}
+.fx .r1{width:min(90vw,900px);aspect-ratio:1;animation:spin 60s linear infinite;will-change:rotate}
 .fx .r2{width:min(62vw,620px);aspect-ratio:1;border-style:solid;border-color:rgba(233,184,90,.12);animation:spin 40s linear infinite reverse}
 .fx .r2::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 18px 4px rgba(233,184,90,.7)}
 .fx .sp{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 10px 2px rgba(233,184,90,.6);animation:fxUp linear infinite;opacity:0}
@@ -416,6 +416,8 @@ footer a{transition:.2s}footer a:hover{color:#fff}
 .zbig span{display:block;font-size:clamp(70px,15vw,230px);color:transparent;-webkit-text-stroke:1.5px rgba(233,184,90,.55);text-shadow:0 0 60px rgba(202,143,26,.25)}
 .zbig span.fill{color:rgba(202,143,26,.10)}
 .reduced .fx *{animation:none!important}
+.fx.off *{animation-play-state:paused!important}
+@media(max-width:700px){.fx .gr,.fx .ln,.fx .r2{display:none}.fx .o{opacity:.4}}
 @media(max-width:640px){.wa-float{display:none}.mbar{display:grid;grid-template-columns:1.7fr 1fr;gap:8px;position:fixed;bottom:0;inset-inline:0;z-index:210;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(202,143,26,.45);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.mbar .btn{min-height:54px;font-size:16px;font-weight:800;justify-content:center}.mbar .wa{background:#25D366;color:#fff;border:0;box-shadow:0 8px 26px rgba(37,211,102,.45);animation:waPulse 2.4s ease-in-out infinite}.mbar .wa .ico{width:22px;height:22px;fill:#fff;stroke:none}.mbar .call{background:transparent;color:#fff;border:1.5px solid var(--gold);}body{padding-bottom:80px}}
 
 .page{display:none}.page.on{display:block}
@@ -538,7 +540,7 @@ footer a{transition:.2s}footer a:hover{color:#fff}
 <!-- the gate -->
 <section class="gate-sec" id="gate">
   <div class="gate-title"><span class="kicker" style="color:var(--gold-2);justify-content:center">ادخل الجامعة</span><h2 class="disp">الأبواب تنفتح.. خطوة بخطوة</h2></div>
-  <div class="gate-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cairouni.jpg?width=1800" alt="بوابة جامعة القاهرة" onerror="this.remove()"></div>
+  <div class="gate-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cairouni.jpg?width=1280" alt="بوابة جامعة القاهرة" onerror="this.remove()"></div>
   <div class="gate-shade"></div>
   <div class="gate-ring"><span class="crest"><svg class="ico"><use href="#i-grad"/></svg></span></div>
   <div class="inner-world" id="innerWorld"><div class="msg"><h2 class="disp">+30 تخصص بانتظارك</h2><p style="color:#D9D3C6">اضغط على أي تخصص ونرد عليك بالدول والجامعات المعتمدة</p></div><div class="mtiles" id="mTiles"></div><div class="gate-cta"><a class="btn btn-gold" href="#majors">شوف دليل التخصصات كامل</a></div></div>
@@ -745,7 +747,7 @@ const waLink=(m,s)=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m+(s?' (من
 const bindWA=r=>(r||document).querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa,document.title.split('|')[0].trim());a.target='_blank';a.rel='noopener'});
 const I=(id,st='')=>`<svg class="ico" ${st}><use href="#${id}"/></svg>`;
 const F=k=>`<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="علم"><use href="#f-${k}"/></svg>`;
-const IMG=(f,w=1600)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
+const IMG=(f,w=1600)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+Math.min(w,innerWidth<700?800:1280);
 const PHOTO={egypt:'Cairo tower on the Nile.jpg',jordan:'Above amman.jpg',malaysia:'Klcc suriya park views (1).JPG',bahrain:'Bahrain WTC (46220337331).jpg'};
 const UNIPH={CU:'Cairouni.jpg',ASU:'Ain Shams University.JPG',AU:'Alexandria University, The Main Building.JPG',MU:'Mansoura University in Dec 2007.jpg',AZ:'Architectural views and courtyard details of the Al-Azhar Mosque in Cairo 01.jpg',JU:'Faculty of Engineering 1, Jordan University.jpeg',JUST:'JUST - Jordan University of Science and Technology.jpg',YU:'YUPanorama.jpg',HU:'الجامعة الهاشمية 01.jpg',MUT:"The main gate of Mu'tah University.jpg",PU:'Above amman.jpg',UM:'Amphitheatre Kompleks Perdanasiswa UM 2021 alt.jpg',UKM:'Langkawi Malaysia Universiti-Kebangsaan-Malaysia-01.jpg',UPM:'Bangunan Canselori Putra, UPM.jpg',USM:'Tamanilmugate.jpg',IIUM:'IIUM - panoramio.jpg',UOB:'Bahrain World Trade Center (30040380192).jpg'};
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
@@ -869,11 +871,12 @@ $('#hzDots').innerHTML=Object.keys(COUNTRIES).map(()=>'<i><b></b></i>').join('')
     if(i>=0){const old=ims[i];setTimeout(()=>old.classList.remove('on','k0','k1','k2'),1400)}i=n;const im=ims[i];im.classList.remove('k0','k1','k2');void im.offsetWidth;im.classList.add('on','k'+(i%3));tag.style.opacity=0;setTimeout(()=>{tag.textContent=R[i][1];tag.style.opacity=1},350)};
   next();const io=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(tm);if(e.isIntersecting)tm=setInterval(next,4200)}));io.observe(box);
 })();
-(function(){const mk=lite=>{const d=document.createElement('div');d.className='fx'+(lite?' lite':'');d.setAttribute('aria-hidden','true');let h='<i class="o o1"></i><i class="o o2"></i><i class="gr"></i><i class="ring r1"></i><i class="ring r2"></i>';
-    for(let i=0;i<3;i++)h+=`<i class="ln" style="top:${18+i*30}%;animation-delay:${i*2.3}s"></i>`;
-    for(let i=0;i<(lite?8:16);i++)h+=`<i class="sp" style="left:${(i*61)%100}%;animation-duration:${9+(i*7)%9}s;animation-delay:${-(i*1.7)%12}s;width:${2+i%3}px;height:${2+i%3}px"></i>`;d.innerHTML=h;return d};
+(function(){const mk=lite=>{const d=document.createElement('div');d.className='fx'+(lite?' lite':'');d.setAttribute('aria-hidden','true');let h=lite?'<i class="o o1"></i>':'<i class="o o1"></i><i class="o o2"></i><i class="gr"></i><i class="ring r1"></i><i class="ring r2"></i>';
+    for(let i=0;i<(lite?0:2);i++)h+=`<i class="ln" style="top:${18+i*30}%;animation-delay:${i*2.3}s"></i>`;
+    for(let i=0;i<(lite?0:(innerWidth<700?5:9));i++)h+=`<i class="sp" style="left:${(i*61)%100}%;animation-duration:${9+(i*7)%9}s;animation-delay:${-(i*1.7)%12}s;width:${2+i%3}px;height:${2+i%3}px"></i>`;d.innerHTML=h;return d};
   ['#zoom','#hz','#journey','#gate'].forEach(q=>{const s=document.querySelector(q);if(s){s.classList.add('has-fx');s.prepend(mk(false))}});
-  document.querySelectorAll('#p-home section.pad').forEach(s=>{s.classList.add('has-fx');s.prepend(mk(true))});})();
+  document.querySelectorAll('#p-home section.pad').forEach(s=>{s.classList.add('has-fx');s.prepend(mk(true))});
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelector(':scope>.fx')?.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});document.querySelectorAll('.has-fx').forEach(s=>{s.querySelector(':scope>.fx')?.classList.add('off');io.observe(s)});})();
 $('#mTiles').innerHTML=GATE_TILES.map(m=>`<a class="mtile" data-wa="السلام عليكم، أبي أدرس ${m[0]}، وش الدول والجامعات المعتمدة؟" href="#"><img loading="lazy" src="${m[2]}" alt="${m[0]}" onerror="this.remove()"><b>${m[0]}<small>${m[1]}</small></b></a>`).join('');
 
 const JSTEPS=[['1','استشارة مجانية','نسمع منك: معدلك، والتخصص، والميزانية.','منك: الشهادة والمعدل'],['2','التحقق المكتوب','نتأكد من اعتماد الجامعة والتخصص ونرسل التكلفة.','منك: الموافقة على الخطة'],['3','التقديم والتوثيق','القبول، والتوثيقات، والتأشيرة، وموافقة الوزارة.','منك: الأوراق الأصلية'],['4','الوصول والاستقبال','نستقبلك في المطار ونوصلك لسكنك.','منك: تذكرة السفر بس'],['5','المتابعة لين التخرج','تقرير دوري لك ولولي أمرك.','وأنت تركّز على دراستك']];
@@ -952,12 +955,12 @@ function renderCountry(k){
 const Globe=(()=>{
   let cv,ctx,W,H,R,cx,cy,raf,rot=-0.75,tilt=0.42,mx=0,my=0,running=false,t0=performance.now(),zoomK=1;
   const D2R=Math.PI/180;
-  const pts=[];for(let i=0;i<LAND.length;i+=2)pts.push([LAND[i]*D2R,LAND[i+1]*D2R]);
+  const pts=[];const stp=(innerWidth<700?4:2);for(let i=0;i<LAND.length;i+=stp)pts.push([LAND[i]*D2R,LAND[i+1]*D2R]);
   const SRC=[21.5*D2R,39.2*D2R];
   const OFF={egypt:[-80,-58],jordan:[-6,-92],malaysia:[-10,66],bahrain:[96,-26]};
   const DEST=Object.entries(COUNTRIES).map(([k,c])=>({k,n:c.name,ll:[c.ll[0]*D2R,c.ll[1]*D2R],o:OFF[k]}));const HOMEOFF=[30,74];
   const labels=[];
-  const drag={on:false,r:0,t:0,vr:0,vt:0,x:0,y:0};let dragBound=false;
+  const drag={on:false,r:0,t:0,vr:0,vt:0,x:0,y:0};let dragBound=false,visible=true,gio=null;
   function bindDrag(){if(dragBound)return;dragBound=true;const hero=$('#hero');if(!hero)return;
     const inG=e=>{const r=cv.getBoundingClientRect();return Math.hypot(e.clientX-r.left-cx,e.clientY-r.top-cy)<R*1.12};
     hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')||!inG(e))return;drag.on=true;drag.x=e.clientX;drag.y=e.clientY;drag.vr=drag.vt=0;hero.classList.add('grabbing');hero.setPointerCapture(e.pointerId)});
@@ -996,7 +999,9 @@ float a=smoothstep(1.,1.-1.6/uC.z,d);gl_FragColor=vec4(col*a+vec3(.33,.6,1.)*.6*
   function slerp(a,b,t){const A=xyz(...a),B=xyz(...b);const d=Math.acos(Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2]));const s=Math.sin(d);const f1=Math.sin((1-t)*d)/s,f2=Math.sin(t*d)/s;return[A[0]*f1+B[0]*f2,A[1]*f1+B[1]*f2,A[2]*f1+B[2]*f2]}
   function size(){const r=cv.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
     const mob=W<900;R=Math.min(mob?W*.27:Math.min(H*.35,W*.21),mob?140:390)*zoomK;cx=mob?W*.5:W*.26;cy=mob?Math.max(86+R*1.1,H*.2):H*.53}
+  let fc=0;
   function frame(now){
+    if(W<700&&!drag.on&&(fc++&1)){if(running&&visible)raf=requestAnimationFrame(frame);return}
     const t=(now-t0)/1000;if(!drag.on){drag.vr*=.95;drag.vt*=.95;drag.r+=drag.vr;drag.t+=drag.vt;drag.r+=.0009}rot=-0.62+Math.sin(t*.12)*.18+drag.r;tilt=Math.max(-.35,Math.min(.95,.42+drag.t));ctx.clearRect(0,0,W,H);
     drawGL(rot+mx*.15,tilt+my*.08);
     if(!glReady){const g=ctx.createRadialGradient(cx-R*.3,cy-R*.4,R*.1,cx,cy,R*1.15);g.addColorStop(0,'rgba(202,143,26,.16)');g.addColorStop(.7,'rgba(30,22,8,.25)');g.addColorStop(1,'rgba(0,0,0,0)');
@@ -1014,8 +1019,8 @@ float a=smoothstep(1.,1.-1.6/uC.z,d);gl_FragColor=vec4(col*a+vec3(.33,.6,1.)*.6*
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(sx,sy,5,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(sx,sy,9+Math.sin(t*3)*2,0,7);ctx.stroke();
     if(labels[4]){const k=Math.max(.55,Math.min(1,R/400)),lx=sx+HOMEOFF[0]*k,ly=sy+HOMEOFF[1]*k;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(lx,ly);ctx.stroke();labels[4].style.left=lx+'px';labels[4].style.top=ly+'px';labels[4].style.opacity=sz>0.05?1:0}
     const gh=document.getElementById('gHint');if(gh){gh.style.left=cx+'px';gh.style.top=(cy+R*1.18)+'px';gh.style.opacity=drag.r||drag.t?0:1}
-    if(running)raf=requestAnimationFrame(frame)}
-  return{start(){cv=$('#globe');if(!cv)return;ctx=cv.getContext('2d');bindDrag();const L=$('#destLabels');L.innerHTML=DEST.map(d=>`<span class="pin"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-${d.k}"/></svg></span>${d.n}</span>`).join('')+'<span class="globe-hint" id="gHint">اسحب الكرة لتدويرها</span>'+'<span class="pin home"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-saudi"/></svg></span>السعودية</span>';labels.splice(0,9,...$$('.pin',L));
+    if(running&&visible)raf=requestAnimationFrame(frame)}
+  return{start(){cv=$('#globe');if(!cv)return;ctx=cv.getContext('2d');bindDrag();if(!gio){gio=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&running){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}});gio.observe($('#hero'))}const L=$('#destLabels');L.innerHTML=DEST.map(d=>`<span class="pin"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-${d.k}"/></svg></span>${d.n}</span>`).join('')+'<span class="globe-hint" id="gHint">اسحب الكرة لتدويرها</span>'+'<span class="pin home"><span class="fl"><svg viewBox="0 0 30 20"><use href="#f-saudi"/></svg></span>السعودية</span>';labels.splice(0,9,...$$('.pin',L));
       size();addEventListener('resize',size);addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});running=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);0},
     stop(){running=false;cancelAnimationFrame(raf)},zoom(k){zoomK=k;if(cv)size()}};
 })();
@@ -1025,7 +1030,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis=null;
 const hasG=!!window.gsap;
 if(hasG){gsap.registerPlugin(ScrollTrigger,MotionPathPlugin)}
-if(hasG&&window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+if(hasG&&window.Lenis&&!reduce&&matchMedia('(pointer:fine)').matches){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 if(reduce)document.documentElement.classList.add('reduced');
 
 function splitWords(el){if(el.dataset.split)return;el.dataset.split=1;
