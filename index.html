@@ -150,10 +150,10 @@ section{position:relative}
 .zoom-intro{position:absolute;top:9vh;inset-inline:0;text-align:center;z-index:3}
 
 /* HORIZONTAL COUNTRIES */
-.hz{height:100vh;overflow:hidden;background:var(--bg)}
-.hz-head{position:absolute;top:110px;inset-inline:0;z-index:3}
-.hz-track{display:flex;height:100%;width:max-content;will-change:transform}
-.panel{width:100vw;height:100%;display:flex;align-items:center;padding:200px 6vw 70px;position:relative}
+.hz{height:100vh;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;padding-top:92px}
+.hz-head{position:relative;z-index:3;flex:none;padding-bottom:6px}.hz-head .kicker{margin-bottom:6px}
+.hz-track{display:flex;flex:1;min-height:0;width:max-content;will-change:transform}
+.panel{width:100vw;height:100%;display:flex;align-items:center;padding:18px 6vw 60px;position:relative}
 .panel-in{display:grid;grid-template-columns:1fr 1.05fr;gap:5vw;align-items:center;width:100%;max-width:1240px;margin:0 auto}
 @media(max-width:900px){.panel-in{grid-template-columns:1fr;gap:20px}.panel{padding:140px 22px 40px}}
 .panel .num-bg{position:absolute;font-family:Almarai;font-weight:800;font-size:38vh;color:rgba(0,0,0,.04);inset-inline-start:3vw;bottom:-6vh;line-height:1;pointer-events:none}
@@ -420,7 +420,7 @@ footer a{transition:.2s}footer a:hover{color:#fff}
 
 .page{display:none}.page.on{display:block}
 .cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(202,143,26,.09),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px;mix-blend-mode:screen}
-@media(max-width:900px){.hz{height:auto;padding:120px 0 40px}.hz-head{position:relative;top:0;margin-bottom:10px}.hz-track{flex-direction:column;width:100%}.panel{width:100%;height:auto;padding:30px 22px}.hz-dots{display:none}.panel .num-bg{font-size:30vh}}
+@media(max-width:900px){.hz{height:auto;display:block;padding:72px 0 24px}.hz-head{position:relative;top:0;margin-bottom:18px}.hz-track{flex-direction:column;width:100%}.panel{width:100%;height:auto;padding:30px 22px}.hz-dots{display:none}.panel .num-bg{font-size:30vh}}
 .photo{background:radial-gradient(400px 260px at 30% 30%,#2A2A2A,#141414)}
 .reduced .gate-sec,.reduced .zoom,.reduced .hz,.reduced .journey,.reduced .uni-hz{height:auto;min-height:100vh}
 </style>
