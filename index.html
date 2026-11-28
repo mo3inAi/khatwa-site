@@ -92,6 +92,7 @@ section{position:relative}
 .trust .seal{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(230,204,128,.6);color:var(--gold-2);background:radial-gradient(circle,rgba(201,168,76,.18),transparent 70%);flex:none}
 .trust .seal .ico{width:17px;height:17px}
 .trust b{color:var(--gold-2);font-weight:700}
+@media(max-width:700px){.hero-stats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:30px}.hero-stats .hs{min-width:0!important;width:auto!important;padding:12px 8px!important;text-align:center}.hero-stats .num{font-size:24px!important}.hero-stats small{font-size:11.5px}}
 .trust::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,rgba(230,204,128,.7))}
 .hero h1{margin:22px 0 0;font-size:clamp(36px,4.9vw,66px);line-height:1.22}
 .hero .lead{text-shadow:0 2px 14px rgba(6,22,42,.9);font-size:20px;color:#C3D0DD;margin:24px 0 34px;max-width:560px}
@@ -980,6 +981,7 @@ function splitWords(el){if(el.dataset.split)return;el.dataset.split=1;
   const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const frag=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=w;o.appendChild(i);frag.appendChild(o)});ch.replaceWith(frag)}else if(ch.nodeType===1&&ch.tagName!=='BR'){walk(ch)}})};walk(el)}
 
 function commonMotion(root){
+  const $$=(q,r)=>[...(r||document).querySelectorAll(q)].filter(e=>!e.closest('#hero'));
   $$('.split',root).forEach(el=>{splitWords(el);gsap.from($$('.w>span',el),{yPercent:110,duration:1,ease:'power4.out',stagger:.06,scrollTrigger:{trigger:el,start:'top 94%'}})});
   $$('.reveal-up',root).forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 96%'}}));
   $$('.stagger',root).forEach(el=>gsap.from(el.children,{y:50,opacity:0,duration:.9,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:el,start:'top 92%'}}));
