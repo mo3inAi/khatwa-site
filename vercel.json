@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    { "source": "/faqs", "destination": "/#faq", "permanent": true },
+    { "source": "/faqs/", "destination": "/#faq", "permanent": true },
+    { "source": "/about-us", "destination": "/#contact", "permanent": true },
+    { "source": "/about-us/", "destination": "/#contact", "permanent": true },
+    { "source": "/contact-us", "destination": "/#contact", "permanent": true },
+    { "source": "/contact-us/", "destination": "/#contact", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/", "permanent": true },
+    { "source": "/wp-:path*", "destination": "/", "permanent": true },
+    { "source": "/projects/:path*", "destination": "/", "permanent": true },
+    { "source": "/:slug((?!img/|fonts/|brand/|earth)[^.]+)", "destination": "/", "permanent": true }
+  ]
+}
